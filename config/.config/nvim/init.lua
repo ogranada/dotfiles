@@ -14,12 +14,10 @@ end
 
 local function loadModule()
   pkg_path = os.getenv("LUA_USER_PATH")
-    print(package.path)
   if not isempty(pkg_path) then
     package.path = pkg_path .. '/?;' .. package.path
     package.path = pkg_path .. '/?.lua;' .. package.path
     package.path = pkg_path .. '/?/init.lua;' .. package.path
-    print(package.path)
   else
     -- nothing to do...
     print('no lua user path')
